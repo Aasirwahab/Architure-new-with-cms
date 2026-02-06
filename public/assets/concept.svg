@@ -1,0 +1,32 @@
+<svg width="800" height="600" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="800" height="600" fill="#EAEAEA"/>
+
+<!-- Concept Massing Model (Isometric-ish) -->
+<g transform="translate(400, 300) scale(1.2)">
+  <!-- Base Plate -->
+  <path d="M-200 100 L0 200 L200 100 L0 0 Z" fill="#FFFFFF" fill-opacity="0.5"/>
+  
+  <!-- Mass 1 (Main Block) -->
+  <path d="M-80 50 L0 90 L80 50 L0 10 Z" fill="#F0F0F0"/> <!-- Top -->
+  <path d="M-80 50 L-80 150 L0 190 L0 90 Z" fill="#D0D0D0"/> <!-- Left Side -->
+  <path d="M0 90 L0 190 L80 150 L80 50 Z" fill="#E0E0E0"/> <!-- Right Side -->
+
+  <!-- Mass 2 (Intersecting Volume) -->
+  <path d="M-40 -20 L40 20 L20 60 L-60 20 Z" fill="#FFFFFF"/> <!-- Top -->
+  <path d="M-40 -20 L-40 80 L20 60 L-60 20 Z" fill="#C0C0C0"/> <!-- Left Side -->
+  <path d="M20 60 L20 140 L40 100 L40 20 Z" fill="#D9D9D9"/> <!-- Right Side -->
+  
+  <!-- Shadows -->
+  <path d="M0 190 L100 240 L280 150" stroke="none" fill="black" opacity="0.1"/>
+</g>
+
+<!-- Dramatic Lighting Effect -->
+<rect width="800" height="600" fill="url(#grad1)" opacity="0.3"/>
+
+<defs>
+<linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" style="stop-color:white;stop-opacity:1" />
+<stop offset="100%" style="stop-color:black;stop-opacity:0" />
+</linearGradient>
+</defs>
+</svg>

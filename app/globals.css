@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+@theme {
+  --color-stone: #F7F5F0;
+  --color-mist: #ECEAE4;
+  --color-moss: #374336;
+  --color-dark: #2A3329;
+  --color-sage: #5C615B;
+  --color-accent: #CBBBA0;
+  --color-clay: #DEDAD6;
+  --color-oat: #E5E2DA;
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+}
+
+:root {
+  --c-bg: #F7F5F0;
+  --c-dark: #2A3329;
+}
+
+/* ============================================
+   PERFORMANCE OPTIMIZATIONS
+   ============================================ */
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeSpeed;
+}
+
+body {
+  background-color: var(--c-bg);
+  color: var(--c-dark);
+  margin: 0;
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+
+.hero-section {
+  height: 100vh;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  min-height: 100dvh;
+}
+
+/* ============================================
+   CSS ANIMATIONS - Simple, performant
+   ============================================ */
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 1.2s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+.animate-fade-in-delay {
+  animation: fadeIn 1s ease-out 0.5s forwards;
+  opacity: 0;
+}
+
+.animate-slide-up-delay {
+  animation: slideUp 1.2s ease-out 0.15s forwards;
+  opacity: 0;
+}
+
+.hero-bg-image,
+.footer-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center;
+  min-height: 100%;
+}
+
+/* Force GPU compositing for main content */
+main,
+[data-main-content] {
+  transform: translateZ(0);
+}
+
+/* ============================================
+   GPU ACCELERATION - ONLY WHEN ANIMATING
+   Removed excessive will-change to reduce memory
+   ============================================ */
+
+.card-item,
+.hero-line span,
+.reveal-sec,
+.process-step,
+.aperture-reveal,
+.lab-item,
+.lab-card-mobile,
+.char {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+/* Only apply will-change during animation */
+.is-animating .card-item,
+.is-animating .hero-line span {
+  will-change: transform, opacity;
+}
+
+.footer-sticky,
+.footer-bg {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+/* ============================================
+   CONTENT CONTAINMENT FOR PERFORMANCE
+   ============================================ */
+
+section {
+  contain: layout style;
+}
+
+img {
+  content-visibility: auto;
+}
+
+/* ============================================
+   OPTIMIZED SCROLLBAR
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--c-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #bbb;
+  border-radius: 10px;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================
+   LENIS SMOOTH SCROLL REQUIREMENTS
+   ============================================ */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ============================================
+   OPTIMIZED ANIMATIONS
+   ============================================ */
+
+@layer utilities {
+  .animate-marquee-fast {
+    display: flex;
+    width: fit-content;
+    animation: marquee 30s linear infinite;
+  }
+
+  .ease-expo {
+    transition-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .gpu-accelerate {
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ============================================
+   HOVER TRANSITIONS
+   ============================================ */
+
+a,
+button {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+img:not(.hero-bg-image):not(.footer-bg):not(.object-cover) {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+/* ============================================
+   SERVICE IMAGE ANIMATIONS
+   ============================================ */
+
+.service-image {
+  clip-path: inset(0% 0% 0% 0%);
+}
+
+.service-image img {
+  transform: scale(1);
+}
+
+/* ============================================
+   PRELOADER STYLES
+   ============================================ */
+
+.preloader-container {
+  transform: translateY(0);
+}
+
+.preloader-bar {
+  width: 0%;
+}
+
+/* ============================================
+   NAVBAR DYNAMIC STYLES
+   ============================================ */
+
+.nav-color-dark,
+.nav-color-dark a,
+.nav-color-dark button {
+  color: #2A3329;
+}
+
+.nav-color-light,
+.nav-color-light a,
+.nav-color-light button {
+  color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.ease-expo-out {
+  transition-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
