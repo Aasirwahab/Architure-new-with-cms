@@ -2,15 +2,13 @@
 
 import dynamic from "next/dynamic";
 import { Navbar } from "@/components/layout";
+import { useEffect, useState } from "react";
+
+import Preloader from "@/components/animations/Preloader";
 
 // Lazy load heavy animation components - they won't block initial render
 const SmoothScroll = dynamic(
     () => import("@/components/animations/SmoothScroll")
-);
-
-const Preloader = dynamic(
-    () => import("@/components/animations/Preloader"),
-    { ssr: false }
 );
 
 // Lazy load footer since it's below the fold
@@ -25,8 +23,8 @@ interface ClientLayoutProps {
 
 export default function ClientLayout({ children }: ClientLayoutProps) {
     return (
-        <>
-            {/* Preloader loads after hydration - won't block FCP */}
+        <div>
+            {/* Preloader loads synchronously to block FCP */}
             <Preloader />
 
             {/* SmoothScroll wraps content but loads Lenis after hydration */}
@@ -40,6 +38,6 @@ export default function ClientLayout({ children }: ClientLayoutProps) {
                 </div>
                 <Footer />
             </SmoothScroll>
-        </>
+        </div>
     );
 }

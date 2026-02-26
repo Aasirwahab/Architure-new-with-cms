@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import Logo from '@/components/ui/Logo';
 
 const Navbar: React.FC = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -75,9 +76,10 @@ const Navbar: React.FC = () => {
             >
                 <Link
                     href="/"
-                    className="font-display font-bold text-xl md:text-2xl tracking-tighter hover:text-moss transition-colors"
+                    className="font-display font-bold text-xl md:text-2xl tracking-tighter hover:text-moss transition-colors flex items-center gap-3"
                 >
-                    TERRAFORM
+                    <Logo className="w-8 h-8" />
+                    <span>TERRAFORM</span>
                 </Link>
 
                 <div className={`hidden md:flex gap-12 text-[10px] uppercase tracking-[0.2em] font-medium transition-colors duration-300 ${showDarkNav ? 'text-dark' : 'text-white'}`}>
